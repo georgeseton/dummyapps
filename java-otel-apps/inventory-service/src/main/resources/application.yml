@@ -1,0 +1,29 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: inventory-service-demo
+
+services:
+  notification:
+    url: ${NOTIFICATION_SERVICE_URL:http://localhost:8082}
+
+app:
+  scheduler:
+    replenish-delay-ms: 60000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} trace_id=%X{trace_id} span_id=%X{span_id} - %msg%n"
+  level:
+    com.example: INFO

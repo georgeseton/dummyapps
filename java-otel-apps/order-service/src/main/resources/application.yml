@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: order-service-demo
+
+services:
+  inventory:
+    url: ${INVENTORY_SERVICE_URL:http://localhost:8081}
+
+app:
+  scheduler:
+    order-process-delay-ms: 45000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} trace_id=%X{trace_id} span_id=%X{span_id} - %msg%n"
+  level:
+    com.example: INFO
