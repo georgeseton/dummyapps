@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: notification-service-demo
+    name: abc1_notification-service-demo
 
 app:
   scheduler:

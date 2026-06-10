@@ -29,7 +29,7 @@ public class NotificationService {
     private final LongCounter notificationsDeliveredCounter;
 
     public NotificationService() {
-        Meter meter = GlobalOpenTelemetry.getMeter("notification-service-demo");
+        Meter meter = GlobalOpenTelemetry.getMeter("abc1_notification-service-demo");
         this.notificationsReceivedCounter = meter.counterBuilder("notifications.received")
                 .setDescription("Total notifications received")
                 .setUnit("notifications")

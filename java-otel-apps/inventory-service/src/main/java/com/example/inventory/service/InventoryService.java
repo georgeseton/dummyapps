@@ -36,7 +36,7 @@ public class InventoryService {
     public InventoryService(NotificationClient notificationClient) {
         this.notificationClient = notificationClient;
 
-        Meter meter = GlobalOpenTelemetry.getMeter("inventory-service-demo");
+        Meter meter = GlobalOpenTelemetry.getMeter("abc1_inventory-service-demo");
         this.stockChecksCounter = meter.counterBuilder("inventory.stock_checks")
                 .setDescription("Number of stock level checks performed")
                 .setUnit("checks")

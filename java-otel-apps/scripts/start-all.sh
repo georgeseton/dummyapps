@@ -52,9 +52,9 @@ LOGS_DIR="${ROOT_DIR}/logs"
 mkdir -p "$LOGS_DIR"
 
 # ─── Start Notification Service (no downstream deps) ─────────────────────────
-echo "Starting notification-service-demo on :8082..."
+echo "Starting abc1_notification-service-demo on :8082..."
 java "${OTEL_COMMON[@]}" \
-    -Dotel.service.name=notification-service-demo \
+    -Dotel.service.name=abc1_notification-service-demo \
     -jar "${ROOT_DIR}/notification-service/target/notification-service-1.0.0.jar" \
     > "${LOGS_DIR}/notification-service.log" 2>&1 &
 NOTIF_PID=$!
@@ -63,9 +63,9 @@ echo "  PID: ${NOTIF_PID}"
 sleep 3
 
 # ─── Start Inventory Service ─────────────────────────────────────────────────
-echo "Starting inventory-service-demo on :8081..."
+echo "Starting abc1_inventory-service-demo on :8081..."
 java "${OTEL_COMMON[@]}" \
-    -Dotel.service.name=inventory-service-demo \
+    -Dotel.service.name=abc1_inventory-service-demo \
     -DNOTIFICATION_SERVICE_URL="${NOTIFICATION_SERVICE_URL:-http://localhost:8082}" \
     -jar "${ROOT_DIR}/inventory-service/target/inventory-service-1.0.0.jar" \
     > "${LOGS_DIR}/inventory-service.log" 2>&1 &
@@ -75,9 +75,9 @@ echo "  PID: ${INV_PID}"
 sleep 3
 
 # ─── Start Order Service ──────────────────────────────────────────────────────
-echo "Starting order-service-demo on :8080..."
+echo "Starting abc1_order-service-demo on :8080..."
 java "${OTEL_COMMON[@]}" \
-    -Dotel.service.name=order-service-demo \
+    -Dotel.service.name=abc1_order-service-demo \
     -DINVENTORY_SERVICE_URL="${INVENTORY_SERVICE_URL:-http://localhost:8081}" \
     -jar "${ROOT_DIR}/order-service/target/order-service-1.0.0.jar" \
     > "${LOGS_DIR}/order-service.log" 2>&1 &

@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: inventory-service-demo
+    name: abc1_inventory-service-demo
 
 services:
   notification:

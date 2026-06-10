@@ -40,9 +40,9 @@ public class OrderService {
         this.inventoryClient = inventoryClient;
 
         // Initialise after agent has set up GlobalOpenTelemetry
-        this.tracer = GlobalOpenTelemetry.getTracer("order-service-demo", "1.0.0");
+        this.tracer = GlobalOpenTelemetry.getTracer("abc1_order-service-demo", "1.0.0");
 
-        Meter meter = GlobalOpenTelemetry.getMeter("order-service-demo");
+        Meter meter = GlobalOpenTelemetry.getMeter("abc1_order-service-demo");
         this.ordersCreatedCounter = meter.counterBuilder("orders.created")
                 .setDescription("Total orders successfully created")
                 .setUnit("orders")

@@ -3,13 +3,13 @@
 Three Spring Boot services wired together with distributed tracing, metrics, and logs via the OpenTelemetry Java Agent. All telemetry is shipped to **Observe by Snowflake** over OTLP/HTTP.
 
 ```
-order-service-demo (8080)
+abc1_order-service-demo (8080)
         │  GET /inventory/{productId}
         ▼
-inventory-service-demo (8081)
+abc1_inventory-service-demo (8081)
         │  POST /notifications  (on low stock)
         ▼
-notification-service-demo (8082)
+abc1_notification-service-demo (8082)
 ```
 
 ---
@@ -18,9 +18,9 @@ notification-service-demo (8082)
 
 | Service | Port | `service.name` |
 |---|---|---|
-| Order Service | 8080 | `order-service-demo` |
-| Inventory Service | 8081 | `inventory-service-demo` |
-| Notification Service | 8082 | `notification-service-demo` |
+| Order Service | 8080 | `abc1_order-service-demo` |
+| Inventory Service | 8081 | `abc1_inventory-service-demo` |
+| Notification Service | 8082 | `abc1_notification-service-demo` |
 
 ---
 
@@ -109,13 +109,13 @@ curl http://localhost:8082/notifications
 ### Metrics
 | Metric | Service | Description |
 |---|---|---|
-| `orders.created` | order-service-demo | Orders successfully confirmed |
-| `orders.failed` | order-service-demo | Orders rejected (insufficient stock) |
-| `inventory.stock_checks` | inventory-service-demo | Stock check calls |
-| `inventory.low_stock_alerts` | inventory-service-demo | Low-stock alerts fired |
-| `inventory.total_stock` | inventory-service-demo | Total units (gauge) |
-| `notifications.received` | notification-service-demo | Notifications received |
-| `notifications.delivered` | notification-service-demo | Notifications delivered |
+| `orders.created` | abc1_order-service-demo | Orders successfully confirmed |
+| `orders.failed` | abc1_order-service-demo | Orders rejected (insufficient stock) |
+| `inventory.stock_checks` | abc1_inventory-service-demo | Stock check calls |
+| `inventory.low_stock_alerts` | abc1_inventory-service-demo | Low-stock alerts fired |
+| `inventory.total_stock` | abc1_inventory-service-demo | Total units (gauge) |
+| `notifications.received` | abc1_notification-service-demo | Notifications received |
+| `notifications.delivered` | abc1_notification-service-demo | Notifications delivered |
 | `jvm.*` | all | JVM heap, GC, threads, classes (auto by agent) |
 | `process.runtime.*` | all | CPU, uptime (auto by agent) |
 
